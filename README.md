@@ -1,26 +1,45 @@
+<div align="center">
+
 # `seismic-design-spectra`
 
-**Lightweight Earthquake Engineering, Elastodynamic Wave-Mechanics & Wind-Turbine SSI Toolkit**  
-*工程抗震规范反应谱、一维层状场地传递矩阵、Ricker 波源边界牵引力与风电塔筒–地基 SSI 模态计算开源工具包*
+**Lightweight Earthquake Engineering, 1D Layered Wave-Mechanics & Wind-Turbine SSI Toolkit**  
+*工程抗震规范反应谱、一维黏弹性层状场地传递矩阵、Ricker 人工边界牵引力与风电塔筒–单桩 SSI 模态计算开源工具包*
 
-- **Interactive Web Calculators (Zero-Install Browser Suite)**: **[https://mengtaowu.com/resources.html](https://mengtaowu.com/resources.html)**
-- **Author**: **Dr. Mengtao Wu (`吴孟桃`)**, Associate Research Fellow, Department of Civil Engineering and MOE Key Laboratory of Deep Earth Science and Engineering, Sichuan University (`mtwu@scu.edu.cn`)
-- **Zero Dependencies**: Pure Python 3 standard library (`math`, `cmath`, `typing`) — drop [`seismic_design_spectra.py`](./seismic_design_spectra.py) into any research script, Jupyter notebook, OpenSeesPy workflow, or SPECFEM3D / ABAQUS preprocessing pipeline.
+**[Interactive 9-in-1 Web Calculators (`mengtaowu.com/resources.html`)](https://mengtaowu.com/resources.html)** · **[Single-File Python Kernel (`seismic_design_spectra.py`)](./seismic_design_spectra.py)** · **[Citation (`CITATION.cff`)](./CITATION.cff)**
+
+</div>
+
+<p align="center">
+  <img src="./seismic-spectra-ssi-demo.gif" alt="Real-time demonstration: Multi-code design spectra, 1D viscoelastic SH wavefield, and offshore monopile wind-turbine SSI" width="98%" />
+</p>
+
+<p align="center">
+  <img src="./seismic-spectra-ssi-overview.png" alt="Publication-grade benchmark output: (a) GB 50011 vs ASCE 7-22 vs Eurocode 8, (b) 1D SH transfer function, (c) Wind-turbine SSI eigenmodes" width="98%" /><br/>
+  <sub><b>Benchmark outputs computed by <code>seismic_design_spectra.py</code>:</b> <b>(a)</b> Multi-code elastic design spectra (GB 50011, ASCE 7-22, Eurocode 8) showing fundamental period elongation <i>T</i><sub>1,SSI</sub>; <b>(b)</b> Exact 1D viscoelastic Thomson–Haskell SH-wave transfer functions (outcrop vs. within-bedrock reference); <b>(c)</b> Offshore 5-MW tapered wind-turbine tower–RNA mode shapes (monopile SSI vs. fixed-base).</sub>
+</p>
 
 ---
 
-## Key Modules & Physical Formulations | 核心模块与物理算法
+## Highlights | 核心特点
 
-| Function | Physical Formulation & Engineering Standard |
+- **Zero External Dependencies (`零第三方依赖`)**: 100% pure Python 3 standard library (`math`, `cmath`, `typing`). Drop [`seismic_design_spectra.py`](./seismic_design_spectra.py) directly into any OpenSeesPy, SPECFEM3D, ABAQUS, MATLAB-Python, or Jupyter workflow.
+- **Exact Analytical & State-Space Formulations (`严格解析与状态空间精确积分`)**: Eliminates finite-difference numerical drift and high-frequency artificial damping via exact Nigam–Jennings state transition, complex viscoelastic wave-impedance recursion, and closed-form Rayleigh secular roots.
+- **Browser Companion (`零安装在线交互版`)**: Paired 1:1 with the interactive browser calculators at **[mengtaowu.com/resources.html](https://mengtaowu.com/resources.html)**.
+
+---
+
+## Physical Modules | 核心模块与力学列式
+
+| Function | Formulation & Engineering Standard |
 | :--- | :--- |
-| **`nigam_jennings_spectrum`** | Exact piecewise-linear state-space SDOF response spectrum ($S_a$, $PSV$, $SD$) per **Nigam & Jennings (1969)** with automatic sub-stepping ($T < 25\Delta t$) to eliminate high-frequency numerical artificial damping. |
-| **`gb50011_spectrum`** & **`gb50011_tg`** | China **GB 50011-2010 (2016/2024 Ed.)** horizontal seismic influence coefficient $\alpha(T)$ across arbitrary damping ratios $\zeta$ ($\gamma, \eta_1, \eta_2$) and design groups 1–3, including mandatory $+0.05\text{ s}$ characteristic period shift under rare earthquakes (Clause 5.1.4). |
-| **`asce7_22_spectrum`** | USA **ASCE/SEI 7-22** design spectral acceleration $S_a(T)$ parameterized by $(S_{DS}, S_{D1}, T_L)$, preserving the $1/T$ velocity-controlled branch and $T > T_L$ ($1/T^2$) displacement-controlled branch. |
-| **`eurocode8_spectrum`** | European **EN 1998-1 (Eurocode 8)** Type 1 and Type 2 horizontal elastic response spectra $S_e(T)$ across Ground Types `A`–`E` with damping modifier $\eta = \sqrt{10/(5 + 100\zeta)} \ge 0.55$. |
-| **`layered_site_transfer_sh`** | Exact complex **1D viscoelastic Thomson–Haskell SH-wave transfer matrix** (both rock-outcrop $\|H_{\text{out}}(f)\|$ and within-rock $\|H_{\text{in}}(f)\|$ transfer functions), exact $V_{S30}$, NEHRP site class (`A`–`E`), and China **GB 50011 Clauses 4.1.4–4.1.6** overburden depth & equivalent shear-wave velocity ($v_{se}$) classification (`I0`, `I1`, `II`, `III`, `IV`). |
-| **`ricker_wavelet_traction`** | Zero-drift analytical **Ricker wavelet** kinematics $(u, v, a)$ in displacement, velocity, or acceleration modes, paired with equivalent absorbing-boundary input traction $\sigma(t) = -2\rho c v(t)$ (kPa) for domain-reduction / viscous-spring artificial boundaries. |
-| **`wind_turbine_ssi_modal`** | 20-element Hermitian Euler–Bernoulli tapered steel tower finite-element eigensolver incorporating axial gravity $P\text{–}\Delta$ geometric softening, eccentric RNA rotary inertia, flexible monopile (**Arany et al., 2016**) or circular spread footing (**Gazetas, 1991**) coupled SSI springs, and **DNV-ST-0126** $\pm 10\%$ `1P / 3P` resonance check. |
-| **`elastodynamic_moduli`** & **`rayleigh_wave_ratio`** | Exact secular-equation solver for Rayleigh-wave phase velocity ratio $c_R / c_S$, isotropic wave moduli $(G, E, K, \lambda)$, FEM ($\lambda_{\min}/10$) & 4th-order GLL SEM mesh / CFL $\Delta t$ guidelines, 2D/3D viscoelastic artificial boundary springs/dashpots, and two-frequency Rayleigh damping $(\alpha, \beta)$. |
+| **`nigam_jennings_spectrum`** | Exact piecewise-linear state-space SDOF response spectrum ($S_a$, $PSV$, $SD$) per **Nigam & Jennings (1969)** with automatic high-frequency sub-stepping ($T < 25\Delta t$). |
+| **`gb50011_spectrum`** / **`gb50011_tg`** | China **GB 50011-2010 (2016/2024 Ed.)** seismic influence coefficient $\alpha(T)$ across arbitrary damping ratios $\zeta$ ($\gamma, \eta_1, \eta_2$), design groups 1–3, and $+0.05\text{ s}$ rare-earthquake $T_g$ shift (Clause 5.1.4). |
+| **`asce7_22_spectrum`** | USA **ASCE/SEI 7-22** design response spectrum $S_a(T)$ parameterized by $(S_{DS}, S_{D1}, T_L)$, including the long-period $1/T^2$ displacement-controlled branch. |
+| **`eurocode8_spectrum`** | European **EN 1998-1 (Eurocode 8)** Type 1 and Type 2 horizontal elastic spectra $S_e(T)$ across Ground Types `A`–`E` with damping correction $\eta = \sqrt{10/(5 + 100\zeta)} \ge 0.55$. |
+| **`layered_site_transfer_sh`** | Exact complex **1D viscoelastic Thomson–Haskell SH-wave transfer matrix** (rock-outcrop $\|H_{\text{out}}(f)\|$ and within-bedrock $\|H_{\text{in}}(f)\|$), exact $V_{S30}$, **NEHRP** class (`A`–`E`), and **GB 50011 Clauses 4.1.4–4.1.6** site class (`I0`, `I1`, `II`, `III`, `IV`). |
+| **`ricker_wavelet_traction`** | Zero-drift analytical **Ricker wavelet** $(u, v, a)$ in displacement, velocity, or acceleration modes, plus absorbing-boundary equivalent input traction $\sigma(t) = -2\rho c v(t)$ (kPa) for viscous-spring / DRM artificial boundaries. |
+| **`wind_turbine_ssi_modal`** | 20-element Hermitian Euler–Bernoulli tapered steel tower FE eigensolver with gravity $P\text{–}\Delta$ geometric softening, eccentric RNA rotary inertia, monopile (**Arany et al., 2016**) or circular footing (**Gazetas, 1991**) coupled SSI springs, and **DNV-ST-0126** $\pm 10\%$ `1P / 3P` check. |
+| **`elastodynamic_moduli`** | Exact secular-equation solver for Rayleigh-wave speed $c_R / c_S$, isotropic moduli $(G, E, K, \lambda)$, FEM/SEM element size & CFL $\Delta t$ limits, 2D/3D viscoelastic boundary parameters, and two-frequency Rayleigh damping $(\alpha, \beta)$. |
 
 ---
 
@@ -36,38 +55,36 @@ from seismic_design_spectra import (
     layered_site_transfer_sh,
     ricker_wavelet_traction,
     wind_turbine_ssi_modal,
-    elastodynamic_moduli,
 )
 
 # 1. Multi-code design response spectra (GB 50011 vs. ASCE 7-22 vs. Eurocode 8)
-periods = [0.02 * i for i in range(301)]  # 0.00 s to 6.00 s
+periods = [0.02 * i for i in range(201)]  # 0.00 s to 4.00 s
 tg = gb50011_tg(design_group=2, site_class="II", level="basic")  # Tg = 0.40 s
-sa_gb = gb50011_spectrum(periods, alpha_max=0.45, tg=tg, zeta=0.05)
-sa_asce = asce7_22_spectrum(periods, sds=0.90, sd1=0.48, tl=8.0)
-sa_ec8 = eurocode8_spectrum(periods, ag_g=0.25, ground_type="C", spectrum_type=1, zeta=0.05)
+sa_gb   = gb50011_spectrum(periods, alpha_max=0.45, tg=tg, zeta=0.05)
+sa_asce = asce7_22_spectrum(periods, sds=0.50, sd1=0.25, tl=8.0)
+sa_ec8  = eurocode8_spectrum(periods, ag_g=0.20, ground_type="B", spectrum_type=1, zeta=0.05)
 
-# 2. 1D viscoelastic multi-layer SH-wave site transfer & GB 50011 / NEHRP classification
+# 2. 1D viscoelastic layered SH-wave site transfer & GB 50011 / NEHRP classification
 site = layered_site_transfer_sh(
     layers=[
-        {"h": 6.0,  "vs": 160.0, "rho": 1850.0, "xi_pct": 4.0},
-        {"h": 14.0, "vs": 260.0, "rho": 1950.0, "xi_pct": 3.0},
-        {"h": 18.0, "vs": 410.0, "rho": 2050.0, "xi_pct": 2.0},
+        {"h": 12.0, "vs": 180.0, "rho": 1850.0, "xi_pct": 3.0},
+        {"h": 18.0, "vs": 320.0, "rho": 1980.0, "xi_pct": 2.5},
     ],
-    bedrock={"vs": 850.0, "rho": 2400.0, "xi_pct": 1.0},
-    freqs_hz=[0.1 * k for k in range(1, 201)],
+    bedrock={"vs": 760.0, "rho": 2250.0, "xi_pct": 1.0},
+    freqs_hz=[0.05 * k for k in range(1, 301)],
 )
-print(site["vs30_ms"], site["nehrp_class"], site["gb50011_class"], site["peak_freq_hz"])
+print(f"Vs30 = {site['vs30_ms']:.1f} m/s | NEHRP {site['nehrp_class']} | GB {site['gb50011_class']} | f1 = {site['peak_freq_hz']:.2f} Hz")
 
-# 3. Ricker wavelet & absorbing-boundary input traction (-2 * rho * c * v) + SDOF spectrum
+# 3. Ricker wavelet & viscous-spring boundary traction (-2 * rho * c * v) + Nigam-Jennings spectrum
 pulse = ricker_wavelet_traction(fp_hz=2.0, ts_s=1.2, amp=0.35, dt=0.005, kind="acc")
-resp = nigam_jennings_spectrum(pulse["a"], dt=0.005, periods=[0.1, 0.3, 0.5, 1.0, 2.0], zeta=0.05)
+resp  = nigam_jennings_spectrum(pulse["a"], dt=0.005, periods=[0.1, 0.3, 0.5, 1.0, 2.0], zeta=0.05)
 
-# 4. Offshore / onshore wind-turbine tower–RNA–SSI modal shift & DNV 1P/3P check
+# 4. Offshore wind-turbine tower-RNA-monopile SSI modal shift & DNV 1P/3P resonance check
 wt = wind_turbine_ssi_modal(hub_height_m=87.6, vs_soil_ms=220.0, foundation="monopile")
-print(wt["f1_fixed_hz"], "->", wt["f1_ssi_hz"], wt["dnv_regime"])
+print(f"f1 (Fixed -> SSI): {wt['f1_fixed_hz']:.3f} -> {wt['f1_ssi_hz']:.3f} Hz | Regime: {wt['dnv_regime']}")
 ```
 
-Run the built-in self-verification directly:
+Run built-in verification benchmarks:
 
 ```bash
 python3 seismic_design_spectra.py
@@ -75,9 +92,9 @@ python3 seismic_design_spectra.py
 
 ---
 
-## Citation | 学术引用
+## Citation & Author | 学术引用与作者
 
-If this toolkit or the interactive calculators on **[mengtaowu.com](https://mengtaowu.com/resources.html)** assist your research or teaching, please cite our related works on multiscale ground-motion simulation and wind-turbine / urban soil–structure interaction:
+Developed and maintained by **[Dr. Mengtao Wu (`吴孟桃`)](https://mengtaowu.com)**, Associate Research Fellow, Department of Civil Engineering and MOE Key Laboratory of Deep Earth Science and Engineering, Sichuan University (`mtwu@scu.edu.cn`).
 
 ```bibtex
 @article{wu2022eesd,
@@ -100,7 +117,5 @@ If this toolkit or the interactive calculators on **[mengtaowu.com](https://meng
   year    = {2026}
 }
 ```
-
-## License
 
 Released under the [MIT License](./LICENSE).

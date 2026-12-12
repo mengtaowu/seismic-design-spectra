@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this toolkit in academic research or engineering analysis, please cite it as below."
+authors:
+  - family-names: "Wu"
+    given-names: "Mengtao"
+    orcid: "https://orcid.org/0000-0002-1321-8629"
+    affiliation: "Department of Civil Engineering and MOE Key Laboratory of Deep Earth Science and Engineering, Sichuan University"
+title: "seismic-design-spectra: Lightweight Earthquake Engineering, Elastodynamic Wave-Mechanics & Wind-Turbine SSI Toolkit"
+version: 1.0.0
+date-released: 2026-12-12
+url: "https://github.com/mengtaowu/seismic-design-spectra"
+repository-code: "https://github.com/mengtaowu/seismic-design-spectra"
+license: MIT
+keywords:
+  - earthquake-engineering
+  - response-spectrum
+  - gb50011
+  - asce7-22
+  - eurocode-8
+  - site-response
+  - soil-structure-interaction
+  - wind-turbine

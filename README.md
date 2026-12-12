@@ -38,7 +38,7 @@
 | **`eurocode8_spectrum`** | European **EN 1998-1 (Eurocode 8)** Type 1 and Type 2 horizontal elastic spectra $S_e(T)$ across Ground Types `A`–`E` with damping correction $\eta = \sqrt{10/(5 + 100\zeta)} \ge 0.55$. |
 | **`layered_site_transfer_sh`** | Exact complex **1D viscoelastic Thomson–Haskell SH-wave transfer matrix** (rock-outcrop $\|H_{\text{out}}(f)\|$ and within-bedrock $\|H_{\text{in}}(f)\|$), exact $V_{S30}$, **NEHRP** class (`A`–`E`), and **GB 50011 Clauses 4.1.4–4.1.6** site class (`I0`, `I1`, `II`, `III`, `IV`). |
 | **`ricker_wavelet_traction`** | Zero-drift analytical **Ricker wavelet** $(u, v, a)$ in displacement, velocity, or acceleration modes, plus absorbing-boundary equivalent input traction $\sigma(t) = -2\rho c v(t)$ (kPa) for viscous-spring / DRM artificial boundaries. |
-| **`wind_turbine_ssi_modal`** | 20-element Hermitian Euler–Bernoulli tapered steel tower FE eigensolver with gravity $P\text{–}\Delta$ geometric softening, eccentric RNA rotary inertia, monopile (**Arany et al., 2016**) or circular footing (**Gazetas, 1991**) coupled SSI springs, and **DNV-ST-0126** $\pm 10\%$ `1P / 3P` check. |
+| **`wind_turbine_ssi_modal`** | 20-element Hermitian Euler–Bernoulli tapered steel tower FE eigensolver with gravity $P\text{–}\Delta$ geometric softening, eccentric RNA rotary inertia, monopile (**Arany et al., 2017**) or circular footing (**Gazetas, 1991**) coupled SSI springs, and **DNV-ST-0126** $\pm 10\%$ `1P / 3P` check. |
 | **`elastodynamic_moduli`** | Exact secular-equation solver for Rayleigh-wave speed $c_R / c_S$, isotropic moduli $(G, E, K, \lambda)$, FEM/SEM element size & CFL $\Delta t$ limits, 2D/3D viscoelastic boundary parameters, and two-frequency Rayleigh damping $(\alpha, \beta)$. |
 
 ---
@@ -99,7 +99,7 @@ Developed and maintained by **[Dr. Mengtao Wu (`吴孟桃`)](https://mengtaowu.c
 ```bibtex
 @article{wu2022eesd,
   author  = {Wu, Mengtao and Ba, Zhenning and Liang, Jianwen},
-  title   = {A workflow multiscale method for 3D broadband ground-motion simulations coupling source, path, and complex site effects},
+  title   = {A procedure for 3D simulation of seismic wave propagation considering source-path-site effects: Theory, verification and application},
   journal = {Earthquake Engineering \& Structural Dynamics},
   volume  = {51},
   number  = {12},
@@ -110,11 +110,12 @@ Developed and maintained by **[Dr. Mengtao Wu (`吴孟桃`)](https://mengtaowu.c
 
 @article{wu2026oe,
   author  = {Wu, Mengtao and Lu, Yugang and Tang, Yanling and Dai, Kaoshan and Ba, Zhenning and Wang, Bin and Li, Tao},
-  title   = {Dynamic soil--structure interaction of monopile-supported offshore wind turbines on fluid-saturated seabeds under obliquely incident seismic waves},
+  title   = {Monopile-supported offshore wind turbine on a saturated seabed: Dynamic behavior across seismic-wave incidence angles},
   journal = {Ocean Engineering},
   volume  = {373},
   pages   = {129520},
-  year    = {2026}
+  year    = {2026},
+  doi     = {10.1016/j.oceaneng.2026.129520}
 }
 ```
 
